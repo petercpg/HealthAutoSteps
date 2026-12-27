@@ -86,6 +86,15 @@ tasks.cyclonedxBom {
     projectType = org.cyclonedx.model.Component.Type.APPLICATION
 }
 
+tasks.cyclonedxDirectBom {
+    // Only the shipped release runtime graph belongs in the SBOM.
+    // The default scans every resolvable configuration, which resolves
+    // test/lint/tooling configurations at configuration time (the
+    // "resolved during configuration time" warnings) and pollutes the
+    // SBOM with dependencies that never reach the APK.
+    includeConfigs = listOf("releaseRuntimeClasspath")
+}
+
 dependencies {
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.runtime.ktx)

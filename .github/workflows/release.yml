@@ -30,13 +30,22 @@ jobs:
         run: |
           echo $ENCODED_STRING | base64 -d > release.jks
 
-      - name: Build Release APK and SBOM
+      - name: Build Release APK
         env:
           SIGNING_KEY_ALIAS: ${{ secrets.SIGNING_KEY_ALIAS }}
           SIGNING_KEY_PASSWORD: ${{ secrets.SIGNING_KEY_PASSWORD }}
           SIGNING_STORE_PASSWORD: ${{ secrets.SIGNING_STORE_PASSWORD }}
         run: |
-          ./gradlew assembleRelease cyclonedxBom \
+          ./gradlew assembleRelease \
+            -PversionCode=${{ github.run_number }} \
+            -PversionNameSuffix=.${{ github.run_number }}
+
+      # Separate step so SBOM generation noise and failures stay out of
+      # the APK build log. The version properties must match the APK
+      # build, otherwise the SBOM component version loses the suffix.
+      - name: Generate SBOM
+        run: |
+          ./gradlew cyclonedxBom \
             -PversionCode=${{ github.run_number }} \
             -PversionNameSuffix=.${{ github.run_number }}
 
