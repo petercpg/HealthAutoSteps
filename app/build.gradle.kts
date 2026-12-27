@@ -67,7 +67,9 @@ android {
         compose = true
     }
     buildToolsVersion = "37.0.0"
-    compileSdkMinor = 0
+    // AndroidX (Compose 1.13, core-ktx 1.20) requires compiling against
+    // API 37.1 or later; targetSdk stays 37.
+    compileSdkMinor = 2
 
     testOptions {
         unitTests {
