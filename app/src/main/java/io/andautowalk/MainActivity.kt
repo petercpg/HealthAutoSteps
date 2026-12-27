@@ -19,6 +19,7 @@ import androidx.compose.foundation.layout.displayCutoutPadding
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
@@ -251,6 +252,7 @@ fun MainScreen(
             .fillMaxSize()
             .statusBarsPadding() // Handles top camera cutout
             .displayCutoutPadding() // Specifically handles cutouts
+            .navigationBarsPadding() // Keeps the last button clear of the gesture bar
             .padding(16.dp)
             .verticalScroll(rememberScrollState()),
         horizontalAlignment = Alignment.CenterHorizontally
@@ -362,6 +364,7 @@ fun MainScreen(
         }) {
             Text("重新整理紀錄")
         }
+        Spacer(modifier = Modifier.height(16.dp))
     }
 }
 
